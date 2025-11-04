@@ -1,0 +1,502 @@
+\documentclass[11pt]{article}
+%\usepackage[showframe]{geometry}
+\usepackage{caption}
+\usepackage{lscape,verbatim,mathrsfs}
+\usepackage{graphics,amsmath,pstricks}
+\usepackage{amssymb,enumerate}
+\usepackage{amsbsy,amsmath,amsthm,amsfonts, amssymb}
+\usepackage{graphicx, rotate, array}
+\usepackage{geometry,multirow}
+\usepackage{color,soul}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[authoryear,round]{natbib}
+%\renewcommand{\baselinestretch}{1.9}
+\usepackage{tcolorbox}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{rotating}
+
+\renewcommand{\familydefault}{cmss}
+\textwidth=6.65in \textheight=9.7in
+\parskip=.025in
+\parindent=0in
+\oddsidemargin=-0.1in \evensidemargin=-.1in \headheight=-.6in
+\footskip=0.5in \DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+
+
+\begin{document}
+\part*{Compared to what analysis - figs and tables}
+
+%\tableofcontents
+
+%\pagebreak
+
+<<r settings, echo = F>>=
+knitr::opts_chunk$set(comment = NA
+                      , warning = FALSE
+                      , message = FALSE
+                      , tidy = TRUE)
+knitr::opts_knit$set(root.dir = '../')
+library(ggplot2)
+library(xtable)
+library(grid)
+library(gridExtra)
+library(viridis)
+library(ggpubr)
+library(RColorBrewer)
+@
+
+
+<<echo = F>>=
+load("3.results/results.RData") 
+
+toprint_fun = function(tofind) {
+  
+  Pattern = paste(tofind, collapse="|")
+  res_i = res[Reduce(intersect, lapply(tofind, function(i) grep(i, names(res))))]
+  #print(names(res_i))
+  res_i = res_i[[1]]
+  
+ # print(tofind)
+  
+  toprint = list()
+  toprint$threelevel = data.frame(intmiss = res_i$int_res$threelevel_intmiss_res,
+                          condmiss = res_i$cond_res$threelevel_condmiss_res)
+  rownames(toprint$threelevel) = substr(rownames(toprint$threelevel), start = 20, stop = nchar(rownames(toprint$threelevel)))
+  toprint$count = data.frame(intmiss = res_i$int_res$count_intmiss_res,
+                     condmiss = res_i$cond_res$count_condmiss_res,
+                     intmiss_cost = res_i$int_res$count_intmiss_res*103,
+                     condmiss_cost = res_i$cond_res$count_condmiss_res*103)
+  rownames(toprint$count) = substr(rownames(toprint$count), start = 15, stop = nchar(rownames(toprint$count)))
+  toprint$sum_gA = summary(res_i$int_res$gA)
+  toprint$sum_gdelta = summary(res_i$int_res$gdelta)
+  toprint$sum_gAW = summary(res_i$cond_res$gAW)
+  
+  names(toprint) = paste0(names(toprint), ": ", paste0(tofind, collapse = ", "))
+  
+  return(toprint)
+
+}
+@
+
+
+\section{All}
+<<echo = F>>=
+all = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "include")
+all = toprint_fun(all)
+
+fordf_all = all$`threelevel: FTAvio, hear1, 5, all, include`
+
+df_all = data.frame(Regime = factor(rep(c("PTRA", "Status quo"), each = 3)),
+                    Outcome = factor(rep(c("\"Failure\"", "\"Success\"", "Detain throughout"), times = 2)),
+                    Estimate = c(fordf_all$intmiss[rownames(fordf_all) == "psi_probYis1_d"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_probYis0_d"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_probYis2_d"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_probYis1_A"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_probYis0_A"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_probYis2_A"]),
+                    UpperCI = c(fordf_all$intmiss[rownames(fordf_all) == "ci_probYis1_d2"],
+                                fordf_all$intmiss[rownames(fordf_all) == "ci_probYis0_d2"],
+                                fordf_all$intmiss[rownames(fordf_all) == "ci_probYis2_d2"],
+                                fordf_all$intmiss[rownames(fordf_all) == "ci_probYis1_A2"],
+                                fordf_all$intmiss[rownames(fordf_all) == "ci_probYis0_A2"],
+                                fordf_all$intmiss[rownames(fordf_all) == "ci_probYis2_A2"]))
+df_all$ME = df_all$UpperCI - df_all$Estimate
+df_all$LowerCI = df_all$Estimate - df_all$ME
+
+df_all
+
+# p_all = ggplot(df_all, aes(x = Outcome, y = Estimate, fill = Regime)) +
+#   geom_bar(stat = "identity", color = "black", position = position_dodge()) +
+#   labs(main = "Outcome Estimates for RAI-based Tool and Status Quo", y = "Estimated Probability of Outcomes", x = "") +
+#   theme_classic() +
+#   geom_errorbar(aes(ymin = Estimate - ME, ymax = Estimate + ME), width = .2, position = position_dodge(.9)) +
+#   geom_text(aes(label = scales::percent(Estimate), y = Estimate, x = Outcome), vjust = -1, position = position_dodge(0.9), size = 5) +
+#   theme(text = element_text(size = 15)) +
+#   ggtitle("") + 
+#   labs(tag = "A")
+
+p_all = ggplot(df_all, aes(x = Outcome, y = Estimate, fill = Regime)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.7), width = 0.6) +
+  geom_errorbar(aes(ymin = Estimate - ME, ymax = Estimate + ME),
+                position = position_dodge(width = 0.7), width = 0.25) +
+  geom_text(aes(label = sprintf("%.2f", Estimate)), 
+            position = position_dodge(width = 0.7), vjust = -1.5, size = 4) +
+  scale_fill_manual(values = c("gray20", "gray70"), name = "Regime") +
+  labs(
+    title = "Estimated pretrial outcomes under risk-based \nrelease strategy vs. status quo judicial decision-making",
+    x = "Outcome",
+    y = "Probability (%)"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "top", panel.grid.major.x = element_blank())
+@
+
+
+<<echo = F>>=
+fordf_cost_all = all$`count: FTAvio, hear1, 5, all, include`
+
+df_cost_all = data.frame(Regime = c("PTRA", "Status quo"),
+                    Estimate = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "psi_EYd"],
+                                 fordf_cost_all$intmiss[rownames(fordf_cost_all) == "psi_EYA"]),
+                    UpperCI = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "ci_EYd2"],
+                                fordf_cost_all$intmiss[rownames(fordf_cost_all) == "ci_EYA2"]))
+df_cost_all$ME = df_cost_all$UpperCI - df_cost_all$Estimate
+df_cost_all$LowerCI = df_cost_all$Estimate - df_cost_all$ME
+
+df_cost_all
+
+# old
+# p_cost_all = ggplot(df_cost_all, aes(x = Regime, y = Estimate, fill = Regime)) +
+#   geom_bar(stat = "identity", color = "black", position = position_dodge()) +
+#   labs(main = "Outcome Estimates for RAI-based Tool and Status Quo", y = "Estimated Mean Number of \n Days Detained for a Defendant", x = "") +
+#   theme_classic() +
+#   geom_errorbar(aes(ymin = Estimate - ME, ymax = Estimate + ME), width = .2, position = position_dodge(.9)) +
+#   geom_text(aes(label = scales::number(Estimate, accuracy = .01), y = Estimate, x = Regime), vjust = -1.5, position = position_dodge(0.9), size = 5) +
+#   theme(text = element_text(size = 15)) +
+#   ylim(c(0,450)) +
+#   ggtitle("") + scale_fill_discrete(guide="none") + 
+#   labs(tag = "B")
+
+p_cost_all = ggplot(df_cost_all, aes(x = Regime, y = Estimate, fill = Regime)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.7), width = 0.6) +
+  geom_errorbar(aes(ymin = Estimate - ME, ymax = Estimate + ME),
+                position = position_dodge(width = 0.7), width = 0.25) +
+  geom_text(aes(label = sprintf("%.2f", Estimate)), 
+            position = position_dodge(width = 0.7), vjust = -1.5, size = 4) +
+  scale_fill_manual(values = c("gray20", "gray70"), name = "Regime") +
+  labs(
+    title = "Estimated pretrial detention periods under risk-based \nrelease strategy vs. status quo judicial decision-making",
+    x = "Regime",
+    y = "Days"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "none", panel.grid.major.x = element_blank())
+
+
+
+tosave1 = ggarrange(p_all, p_cost_all, ncol = 2, labels = c("A", "B"))
+ggsave(plot = tosave1, "4.process results/fig1.png", width = 13.5, height = 7)
+
+rm(list=setdiff(ls(), c("res", "toprint_fun")))
+@
+
+\section{Contrasts by population}
+<<echo = F>>=
+all = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "include")
+all = toprint_fun(all)
+fordf_all = all$`threelevel: FTAvio, hear1, 5, all, include`
+fordf_cost_all = all$`count: FTAvio, hear1, 5, all, include`
+
+black = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "include")
+black = toprint_fun(black)
+fordf_black = black$`threelevel: FTAvio, hear1, 5, black, include`
+fordf_cost_black = black$`count: FTAvio, hear1, 5, black, include`
+
+white = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "white", detainfail = "include")
+white = toprint_fun(white)
+fordf_white = white$`threelevel: FTAvio, hear1, 5, white, include`
+fordf_cost_white = white$`count: FTAvio, hear1, 5, white, include`
+
+
+
+df = data.frame(Population = factor(rep(c("All", "Black", "White"), each = 3)),
+                    Outcome = factor(rep(c("\"Failure\"", "\"Success\"", "Detain throughout"), times = 3)),
+                    Estimate = c(fordf_all$intmiss[rownames(fordf_all) == "psi_contrast_probYis1_dvsA"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_contrast_probYis0_dvsA"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_contrast_probYis2_dvsA"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_contrast_probYis1_dvsA"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_contrast_probYis0_dvsA"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_contrast_probYis2_dvsA"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_contrast_probYis1_dvsA"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_contrast_probYis0_dvsA"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_contrast_probYis2_dvsA"]),
+                    UpperCI = c(fordf_all$intmiss[rownames(fordf_all) == "ci_contrast_probYis1_dvsA2"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "ci_contrast_probYis0_dvsA2"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "ci_contrast_probYis2_dvsA2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_contrast_probYis1_dvsA2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_contrast_probYis0_dvsA2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_contrast_probYis2_dvsA2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_contrast_probYis1_dvsA2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_contrast_probYis0_dvsA2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_contrast_probYis2_dvsA2"]))
+df$ME = df$UpperCI - df$Estimate
+df$LowerCI = df$Estimate - df$ME
+
+df
+
+# old
+# p = ggplot(df, aes(x = Outcome, y = Estimate, fill = Population)) +
+#   geom_bar(stat = "identity", color = "black", position = position_dodge()) +
+#   labs(y = "Estimated Difference in Probability of Outcomes \n (PTRA-based Rule vs. Status Quo)", x = "") +
+#   theme_classic() +
+#   geom_errorbar(aes(ymin = Estimate - ME, ymax = Estimate + ME), width = .2, position = position_dodge(.9)) +
+#   geom_text(aes(label = scales::percent(Estimate), y = Estimate, x = Outcome), vjust = c(-2,-2,2.5,-2,-2,2.5,-2,-2,2.5), position = position_dodge(0.9), size = 3.4) +
+#   theme(text = element_text(size = 15)) +
+#   ggtitle("") + 
+#   labs(tag = "A")
+
+
+p = ggplot(df, aes(x = Outcome, y = Estimate, fill = Population)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.7), width = 0.6) +
+  geom_errorbar(aes(ymin = Estimate - ME, ymax = Estimate + ME),
+                position = position_dodge(width = 0.7), width = 0.25) +
+  geom_text(aes(label = sprintf("%.2f", Estimate)), 
+            position = position_dodge(width = 0.7), vjust = -1.5, size = 4) +
+  scale_fill_manual(values = c("gray30", "gray60", "gray90"), name = "Population") +
+  labs(
+    title = "Estimated improvement in pretrial outcome rates under \nalternative regimes, by defendant race",
+    x = "Outcome",
+    y = "Estimated Difference (%)"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "top", panel.grid.major.x = element_blank())
+@
+
+
+
+
+
+
+
+
+
+
+<<echo= F>>=
+df_cost = data.frame(Population = c("All", "Black", "White"),
+                    Estimate = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "psi_contrast_EYdvsA"],
+                                 fordf_cost_black$intmiss[rownames(fordf_cost_black) == "psi_contrast_EYdvsA"],
+                                 fordf_cost_white$intmiss[rownames(fordf_cost_white) == "psi_contrast_EYdvsA"])*-1,
+                    UpperCI = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "ci_contrast_EYdvsA1"],
+                                 fordf_cost_black$intmiss[rownames(fordf_cost_black) == "ci_contrast_EYdvsA1"],
+                                 fordf_cost_white$intmiss[rownames(fordf_cost_white) == "ci_contrast_EYdvsA1"])*-1)
+df_cost$ME = df_cost$UpperCI - df_cost$Estimate
+df_cost$LowerCI = df_cost$Estimate - df_cost$ME
+
+df_cost
+
+# p_cost = ggplot(df_cost, aes(x = Population, y = Estimate, fill = Population)) +
+#   geom_bar(stat = "identity", color = "black", position = position_dodge()) +
+#   labs(y = "Average Number of Detention Days Reduced for a Defendant \n (PTRA-based Rule vs. Status Quo)", x = "") +
+#   theme_classic() +
+#   geom_errorbar(aes(ymin = Estimate - ME, ymax = Estimate + ME), width = .2, position = position_dodge(.9)) +
+#     geom_text(aes(label = sprintf("%.2f", Estimate)), 
+#             position = position_dodge(width = 0.7), vjust = -1.5, size = 4) +
+#   theme(text = element_text(size = 15)) +
+#   ggtitle("") + 
+#   labs(tag = "B") + scale_fill_discrete(guide="none") +
+#   ylim(c(0,300))
+
+p_cost = ggplot(df_cost, aes(x = Population, y = Estimate, fill = Population)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.7), width = 0.6) +
+  geom_errorbar(aes(ymin = Estimate - ME, ymax = Estimate + ME),
+                position = position_dodge(width = 0.7), width = 0.25) +
+  geom_text(aes(label = scales::number(Estimate, accuracy = .01), y = Estimate, x = Population), vjust = -4, position = position_dodge(0.9), size = 5) +
+  scale_fill_manual(values = c("gray30", "gray60", "gray90"), name = "Population") +
+  labs(
+    title = "Estimated decrease in pretrial detention periods under \nalternative regimes, by defendant race",
+    x = "Population",
+    y = "Reduction in Days"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "none", panel.grid.major.x = element_blank())
+
+
+tosave2 = ggarrange(p, p_cost, ncol = 2, labels = c("A", "B"))
+ggsave(plot = tosave2, "4.process results/fig2.png", width = 16, height = 8)
+
+rm(list=setdiff(ls(), c("res", "toprint_fun")))
+@
+
+Tables
+<<echo = F>>=
+all = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "include")
+all = toprint_fun(all)
+fordf_all = all$`threelevel: FTAvio, hear1, 5, all, include`
+fordf_cost_all = all$`count: FTAvio, hear1, 5, all, include`
+
+black = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "include")
+black = toprint_fun(black)
+fordf_black = black$`threelevel: FTAvio, hear1, 5, black, include`
+fordf_cost_black = black$`count: FTAvio, hear1, 5, black, include`
+
+white = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "white", detainfail = "include")
+white = toprint_fun(white)
+fordf_white = white$`threelevel: FTAvio, hear1, 5, white, include`
+fordf_cost_white = white$`count: FTAvio, hear1, 5, white, include`
+
+tab = data.frame(Population = factor(rep(c("All", "Black", "White"), each = 3)),
+                 Outcome = factor(rep(c("\"Failure\"", "\"Success\"", "Detain throughout"), times = 3)),
+                 StatusQuo = c(fordf_all$intmiss[rownames(fordf_all) == "psi_probYis1_A"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_probYis0_A"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_probYis2_A"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_probYis1_A"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_probYis0_A"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_probYis2_A"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_probYis1_A"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_probYis0_A"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_probYis2_A"]),
+                 StatusQuo_UpperCI = c(fordf_all$intmiss[rownames(fordf_all) == "ci_probYis1_A2"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "ci_probYis0_A2"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "ci_probYis2_A2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_probYis1_A2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_probYis0_A2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_probYis2_A2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_probYis1_A2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_probYis0_A2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_probYis2_A2"]),
+                 PTRA = c(fordf_all$intmiss[rownames(fordf_all) == "psi_probYis1_d"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_probYis0_d"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_probYis2_d"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_probYis1_d"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_probYis0_d"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_probYis2_d"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_probYis1_d"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_probYis0_d"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_probYis2_d"]),
+                 PTRA_UpperCI = c(fordf_all$intmiss[rownames(fordf_all) == "ci_probYis1_d2"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "ci_probYis0_d2"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "ci_probYis2_d2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_probYis1_d2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_probYis0_d2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_probYis2_d2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_probYis1_d2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_probYis0_d2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_probYis2_d2"]),
+                    Difference = c(fordf_all$intmiss[rownames(fordf_all) == "psi_contrast_probYis1_dvsA"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_contrast_probYis0_dvsA"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "psi_contrast_probYis2_dvsA"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_contrast_probYis1_dvsA"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_contrast_probYis0_dvsA"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "psi_contrast_probYis2_dvsA"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_contrast_probYis1_dvsA"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_contrast_probYis0_dvsA"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "psi_contrast_probYis2_dvsA"]),
+                    Difference_UpperCI = c(fordf_all$intmiss[rownames(fordf_all) == "ci_contrast_probYis1_dvsA2"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "ci_contrast_probYis0_dvsA2"],
+                                 fordf_all$intmiss[rownames(fordf_all) == "ci_contrast_probYis2_dvsA2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_contrast_probYis1_dvsA2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_contrast_probYis0_dvsA2"],
+                                 fordf_black$intmiss[rownames(fordf_black) == "ci_contrast_probYis2_dvsA2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_contrast_probYis1_dvsA2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_contrast_probYis0_dvsA2"],
+                                 fordf_white$intmiss[rownames(fordf_white) == "ci_contrast_probYis2_dvsA2"]))
+
+tab$StatusQuo_LowerCI = tab$StatusQuo - (tab$StatusQuo_UpperCI - tab$StatusQuo)
+tab$PTRA_LowerCI = tab$PTRA - (tab$PTRA_UpperCI - tab$PTRA)
+tab$Difference_LowerCI = tab$Difference - (tab$Difference_UpperCI - tab$Difference)
+
+tab_print = data.frame(Population = tab$Population,
+                 Outcome = tab$Outcome,
+                 PTRA = paste0(round(tab$PTRA*100, 2), 
+                                    " [", 
+                                    round(tab$PTRA_LowerCI*100, 2),
+                                    ", ",
+                                    round(tab$PTRA_UpperCI*100, 2),
+                                    "]"),
+                 StatusQuo = paste0(round(tab$StatusQuo*100, 2), 
+                                    " [", 
+                                    round(tab$StatusQuo_LowerCI*100, 2),
+                                    ", ",
+                                    round(tab$StatusQuo_UpperCI*100, 2),
+                                    "]"),
+                 Difference = paste0(round(tab$Difference*100, 2), 
+                                    " [", 
+                                    round(tab$Difference_LowerCI*100, 2),
+                                    ", ",
+                                    round(tab$Difference_UpperCI*100, 2),
+                                    "]"))
+colnames(tab_print)[colnames(tab_print) %in% c("PTRA", "StatusQuo", "Difference")] = c("Estimate under PTRA (%)", "Estimate under Status Quo (%)", "Difference (%)")
+
+tab_print
+write.csv(tab_print, file = "4.process results/table2.csv")
+
+
+@
+
+<<echo = F>>=
+tab_cost = data.frame(Population = c("All", "Black", "White"),
+                 StatusQuo = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "psi_EYA"],
+                                 fordf_cost_black$intmiss[rownames(fordf_cost_black) == "psi_EYA"],
+                                 fordf_cost_white$intmiss[rownames(fordf_cost_white) == "psi_EYA"]),
+                 StatusQuo_UpperCI = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "ci_EYA2"],
+                                 fordf_cost_black$intmiss[rownames(fordf_cost_black) == "ci_EYA2"],
+                                 fordf_cost_white$intmiss[rownames(fordf_cost_white) == "ci_EYA2"]),
+                 PTRA = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "psi_EYd"],
+                                 fordf_cost_black$intmiss[rownames(fordf_cost_black) == "psi_EYd"],
+                                 fordf_cost_white$intmiss[rownames(fordf_cost_white) == "psi_EYd"]),
+                 PTRA_UpperCI = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "ci_EYd2"],
+                                 fordf_cost_black$intmiss[rownames(fordf_cost_black) == "ci_EYd2"],
+                                 fordf_cost_white$intmiss[rownames(fordf_cost_white) == "ci_EYd2"]),
+                    Difference = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "psi_contrast_EYdvsA"],
+                                 fordf_cost_black$intmiss[rownames(fordf_cost_black) == "psi_contrast_EYdvsA"],
+                                 fordf_cost_white$intmiss[rownames(fordf_cost_white) == "psi_contrast_EYdvsA"]),
+                    Difference_UpperCI = c(fordf_cost_all$intmiss[rownames(fordf_cost_all) == "ci_contrast_EYdvsA2"],
+                                 fordf_cost_black$intmiss[rownames(fordf_cost_black) == "ci_contrast_EYdvsA2"],
+                                 fordf_cost_white$intmiss[rownames(fordf_cost_white) == "ci_contrast_EYdvsA2"]))
+
+tab_cost$StatusQuo_LowerCI = tab_cost$StatusQuo - (tab_cost$StatusQuo_UpperCI - tab_cost$StatusQuo)
+tab_cost$PTRA_LowerCI = tab_cost$PTRA - (tab_cost$PTRA_UpperCI - tab_cost$PTRA)
+tab_cost$Difference_LowerCI = tab_cost$Difference - (tab_cost$Difference_UpperCI - tab_cost$Difference)
+
+tab_cost_print = data.frame(Population = tab_cost$Population,
+                                             PTRA = paste0(round(tab_cost$PTRA, 2), 
+                                    " [", 
+                                    round(tab_cost$PTRA_LowerCI, 2),
+                                    ", ",
+                                    round(tab_cost$PTRA_UpperCI, 2),
+                                    "]"),
+                 StatusQuo = paste0(round(tab_cost$StatusQuo, 2), 
+                                    " [", 
+                                    round(tab_cost$StatusQuo_LowerCI, 2),
+                                    ", ",
+                                    round(tab_cost$StatusQuo_UpperCI, 2),
+                                    "]"),
+                 Difference = paste0(round(tab_cost$Difference, 2), 
+                                    " [", 
+                                    round(tab_cost$Difference_LowerCI, 2),
+                                    ", ",
+                                    round(tab_cost$Difference_UpperCI, 2),
+                                    "]"))
+colnames(tab_print)[colnames(tab_print) %in% c("PTRA", "StatusQuo", "Difference")] = c("Estimate under PTRA (%)", "Estimate under Status Quo (%)", "Difference (%)")
+
+tab_cost_print
+write.csv(tab_cost_print, file = "4.process results/table2_cost.csv")
+
+rm(list = ls())
+@
+
+
+<<echo = F>>=
+library(tableone)
+load("1.process data/analysis-dataset-noimputation.RDS")
+
+include = c("ptra_score", colnames(df)[grep("covariate", colnames(df))])
+df$judge_decision = ifelse(df$decision_hear1 == "D", "Judge detain", "Judge release")
+df$ptra_decision = ifelse(df$ptra_score > 4, "PTRA detain", "PTRA release")
+
+table1_judge = CreateTableOne(vars = include, strata = "judge_decision", data = df, test = F, includeNA =TRUE)
+table1_judge <- print(table1_judge, quote = FALSE, noSpaces = TRUE, printToggle = FALSE)
+write.csv(table1_judge, file = "4.process results/table1judge.csv")
+
+
+table1_ptra = CreateTableOne(vars = include, strata = "ptra_decision", data = df, test = F, includeNA =TRUE)
+table1_ptra <- print(table1_ptra, quote = FALSE, noSpaces = TRUE, printToggle = FALSE)
+write.csv(table1_ptra, file = "4.process results/table1ptra.csv")
+
+@
+\end{document}

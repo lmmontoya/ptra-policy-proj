@@ -1,0 +1,61 @@
+\contentsline {section}{\numberline {1}Any re-arrest or FTA}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Initial hearing}{3}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}PTRA 4 cutoff: all}{3}{subsubsection.1.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.2}PTRA 4 cutoff: black}{5}{subsubsection.1.1.2}%
+\contentsline {subsubsection}{\numberline {1.1.3}PTRA 4 cutoff: white}{8}{subsubsection.1.1.3}%
+\contentsline {subsubsection}{\numberline {1.1.4}PTRA 5 cutoff: all}{10}{subsubsection.1.1.4}%
+\contentsline {subsubsection}{\numberline {1.1.5}PTRA 5 cutoff: black}{13}{subsubsection.1.1.5}%
+\contentsline {subsubsection}{\numberline {1.1.6}PTRA 5 cutoff: white}{15}{subsubsection.1.1.6}%
+\contentsline {subsection}{\numberline {1.2}Detention hearing}{18}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}PTRA 4 cutoff: all}{18}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}PTRA 4 cutoff: black}{20}{subsubsection.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.2.3}PTRA 4 cutoff: white}{23}{subsubsection.1.2.3}%
+\contentsline {subsubsection}{\numberline {1.2.4}PTRA 5 cutoff: all}{25}{subsubsection.1.2.4}%
+\contentsline {subsubsection}{\numberline {1.2.5}PTRA 5 cutoff: black}{28}{subsubsection.1.2.5}%
+\contentsline {subsubsection}{\numberline {1.2.6}PTRA 5 cutoff: white}{30}{subsubsection.1.2.6}%
+\contentsline {section}{\numberline {2}Violent re-arrest or FTA}{33}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Initial hearing}{33}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}PTRA 4 cutoff: all}{33}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}PTRA 4 cutoff: black}{36}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}PTRA 4 cutoff: white}{38}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.4}PTRA 5 cutoff: all}{41}{subsubsection.2.1.4}%
+\contentsline {subsubsection}{\numberline {2.1.5}PTRA 5 cutoff: black}{43}{subsubsection.2.1.5}%
+\contentsline {subsubsection}{\numberline {2.1.6}PTRA 5 cutoff: white}{46}{subsubsection.2.1.6}%
+\contentsline {subsubsection}{\numberline {2.1.7}Race contrast}{48}{subsubsection.2.1.7}%
+\contentsline {subsection}{\numberline {2.2}Detention hearing}{48}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}PTRA 4 cutoff: all}{48}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}PTRA 4 cutoff: black}{51}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}PTRA 4 cutoff: white}{53}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}PTRA 5 cutoff: all}{56}{subsubsection.2.2.4}%
+\contentsline {subsubsection}{\numberline {2.2.5}PTRA 5 cutoff: black}{58}{subsubsection.2.2.5}%
+\contentsline {subsubsection}{\numberline {2.2.6}PTRA 5 cutoff: white}{61}{subsubsection.2.2.6}%
+\contentsline {section}{\numberline {3}Any re-arrest (no FTA)}{64}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Initial hearing}{64}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}PTRA 4 cutoff: all}{64}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}PTRA 4 cutoff: black}{66}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}PTRA 4 cutoff: white}{69}{subsubsection.3.1.3}%
+\contentsline {subsubsection}{\numberline {3.1.4}PTRA 5 cutoff: all}{71}{subsubsection.3.1.4}%
+\contentsline {subsubsection}{\numberline {3.1.5}PTRA 5 cutoff: black}{74}{subsubsection.3.1.5}%
+\contentsline {subsubsection}{\numberline {3.1.6}PTRA 5 cutoff: white}{76}{subsubsection.3.1.6}%
+\contentsline {subsection}{\numberline {3.2}Detention hearing}{79}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}PTRA 4 cutoff: all}{79}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}PTRA 4 cutoff: black}{81}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}PTRA 4 cutoff: white}{84}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}PTRA 5 cutoff: all}{86}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}PTRA 5 cutoff: black}{89}{subsubsection.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.2.6}PTRA 5 cutoff: white}{91}{subsubsection.3.2.6}%
+\contentsline {section}{\numberline {4}Violent re-arrest (no FTA)}{94}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Initial hearing}{94}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}PTRA 4 cutoff: all}{94}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}PTRA 4 cutoff: black}{97}{subsubsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.3}PTRA 4 cutoff: white}{99}{subsubsection.4.1.3}%
+\contentsline {subsubsection}{\numberline {4.1.4}PTRA 5 cutoff: all}{102}{subsubsection.4.1.4}%
+\contentsline {subsubsection}{\numberline {4.1.5}PTRA 5 cutoff: black}{104}{subsubsection.4.1.5}%
+\contentsline {subsubsection}{\numberline {4.1.6}PTRA 5 cutoff: white}{107}{subsubsection.4.1.6}%
+\contentsline {subsection}{\numberline {4.2}Detention hearing}{109}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}PTRA 4 cutoff: all}{109}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}PTRA 4 cutoff: black}{112}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}PTRA 4 cutoff: white}{114}{subsubsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.4}PTRA 5 cutoff: all}{117}{subsubsection.4.2.4}%
+\contentsline {subsubsection}{\numberline {4.2.5}PTRA 5 cutoff: black}{119}{subsubsection.4.2.5}%
+\contentsline {subsubsection}{\numberline {4.2.6}PTRA 5 cutoff: white}{122}{subsubsection.4.2.6}%

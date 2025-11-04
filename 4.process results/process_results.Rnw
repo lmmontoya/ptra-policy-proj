@@ -1,0 +1,838 @@
+\documentclass[11pt]{article}
+%\usepackage[showframe]{geometry}
+\usepackage{caption}
+\usepackage{lscape,verbatim,mathrsfs}
+\usepackage{graphics,amsmath,pstricks}
+\usepackage{amssymb,enumerate}
+\usepackage{amsbsy,amsmath,amsthm,amsfonts, amssymb}
+\usepackage{graphicx, rotate, array}
+\usepackage{geometry,multirow}
+\usepackage{color,soul}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[authoryear,round]{natbib}
+%\renewcommand{\baselinestretch}{1.9}
+\usepackage{tcolorbox}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{rotating}
+
+\renewcommand{\familydefault}{cmss}
+\textwidth=6.65in \textheight=9.7in
+\parskip=.025in
+\parindent=0in
+\oddsidemargin=-0.1in \evensidemargin=-.1in \headheight=-.6in
+\footskip=0.5in \DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+
+
+\begin{document}
+\part*{Compared to what analysis}
+
+\tableofcontents
+
+\pagebreak
+
+<<r settings, echo = F>>=
+knitr::opts_chunk$set(comment = NA
+                      , warning = FALSE
+                      , message = FALSE
+                      , tidy = TRUE)
+knitr::opts_knit$set(root.dir = '../')
+library(ggplot2)
+library(xtable)
+@
+
+
+<<echo = F>>=
+load("3.results/results.RData") 
+
+toprint_fun = function(tofind) {
+  
+  pattern = paste(tofind, sep = "_")
+  res_names = lapply(names(res), function(i) strsplit(i, split = "_"))
+
+  res_i = res[unlist(lapply(res_names, function(i) all(i[[1]] %in% pattern)))]
+  print(names(res_i))
+  res_i = res_i[[1]]
+  
+  print(tofind)
+  
+  toprint = list()
+  toprint$threelevel = data.frame(intmiss = res_i$int_res$threelevel_intmiss_res,
+                          condmiss = res_i$cond_res$threelevel_condmiss_res)
+  rownames(toprint$threelevel) = substr(rownames(toprint$threelevel), start = 20, stop = nchar(rownames(toprint$threelevel)))
+  toprint$count = data.frame(intmiss = res_i$int_res$count_intmiss_res,
+                     condmiss = res_i$cond_res$count_condmiss_res,
+                     intmiss_cost = res_i$int_res$count_intmiss_res*103,
+                     condmiss_cost = res_i$cond_res$count_condmiss_res*103)
+  rownames(toprint$count) = substr(rownames(toprint$count), start = 15, stop = nchar(rownames(toprint$count)))
+  toprint$sum_gA = summary(res_i$int_res$gA)
+  toprint$sum_gdelta = summary(res_i$int_res$gdelta)
+  toprint$sum_gAW = summary(res_i$cond_res$gAW)
+  
+  names(toprint) = paste0(names(toprint), ": ", paste0(tofind, collapse = ", "))
+  
+  print(toprint)
+
+}
+@
+
+\section{Any re-arrest or FTA}
+
+\subsection{Initial hearing}
+
+\subsubsection{PTRA 4 cutoff: all}
+
+Include detain $->$ fail
+
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "4", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "4", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "4", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "4", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "4", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "4", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\subsubsection{PTRA 5 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear1", ptra_cutoff = "5", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsection{Detention hearing}
+
+\subsubsection{PTRA 4 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "4", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "4", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "4", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "4", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "4", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "4", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\subsubsection{PTRA 5 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "5", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "5", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "5", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "5", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAany", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\section{Violent re-arrest or FTA}
+
+\subsection{Initial hearing}
+
+\subsubsection{PTRA 4 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "4", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "4", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "4", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "4", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "4", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "4", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\subsubsection{PTRA 5 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear1", ptra_cutoff = "5", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{Race contrast}
+<<echo = F>>=
+black_res = res$black_FTAvio_hear1_5_include$int_res
+white_res = res$white_FTAvio_hear1_5_include$int_res
+
+# Yis0
+psi_Yis0 = as.numeric(black_res$threelevel_intmiss_res["THREELEVEL_INTMISS_psi_contrast_probYis0_dvsA"] - white_res$threelevel_intmiss_res["THREELEVEL_INTMISS_psi_contrast_probYis0_dvsA"])
+var_Yis0 = black_res$threelevel_intmiss_res["THREELEVEL_INTMISS_var_contrast_probYis0_dvsA"] + white_res$threelevel_intmiss_res["THREELEVEL_INTMISS_var_contrast_probYis0_dvsA"]
+ci_Yis0 = psi_Yis0 + c(-1,1)*qnorm(0.975)*sqrt(var_Yis0)
+print(c(psi_Yis0 = psi_Yis0, ci_Yis0 = ci_Yis0))
+
+# Yis1
+psi_Yis1 = as.numeric(black_res$threelevel_intmiss_res["THREELEVEL_INTMISS_psi_contrast_probYis1_dvsA"] - white_res$threelevel_intmiss_res["THREELEVEL_INTMISS_psi_contrast_probYis1_dvsA"])
+var_Yis1 = black_res$threelevel_intmiss_res["THREELEVEL_INTMISS_var_contrast_probYis1_dvsA"] + white_res$threelevel_intmiss_res["THREELEVEL_INTMISS_var_contrast_probYis1_dvsA"]
+ci_Yis1 = psi_Yis1 + c(-1,1)*qnorm(0.975)*sqrt(var_Yis1)
+print(c(psi_Yis1 = psi_Yis1, ci_Yis1 = ci_Yis1))
+
+# Yis2
+psi_Yis2 = as.numeric(black_res$threelevel_intmiss_res["THREELEVEL_INTMISS_psi_contrast_probYis2_dvsA"] - white_res$threelevel_intmiss_res["THREELEVEL_INTMISS_psi_contrast_probYis2_dvsA"])
+var_Yis2 = black_res$threelevel_intmiss_res["THREELEVEL_INTMISS_var_contrast_probYis2_dvsA"] + white_res$threelevel_intmiss_res["THREELEVEL_INTMISS_var_contrast_probYis2_dvsA"]
+ci_Yis2 = psi_Yis2 + c(-1,1)*qnorm(0.975)*sqrt(var_Yis2)
+print(c(psi_Yis2 = psi_Yis2, ci_Yis2 = ci_Yis2))
+
+# Count
+psi_count = as.numeric(black_res$count_intmiss_res["COUNT_INTMISS_psi_contrast_EYdvsA"] - white_res$count_intmiss_res["COUNT_INTMISS_psi_contrast_EYdvsA"])
+var_count = black_res$count_intmiss_res["COUNT_INTMISS_var_contrast_EY_dvsA"] + white_res$count_intmiss_res["COUNT_INTMISS_var_contrast_EY_dvsA"]
+ci_count = psi_count + c(-1,1)*qnorm(0.975)*sqrt(var_count)
+print(c(psi_count = psi_count, ci_count = ci_count))
+@
+
+\subsection{Detention hearing}
+
+\subsubsection{PTRA 4 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "4", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "4", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "4", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "4", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "4", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "4", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\subsubsection{PTRA 5 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "5", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "5", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "5", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "5", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "FTAvio", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\section{Any re-arrest (no FTA)}
+
+
+\subsection{Initial hearing}
+
+\subsubsection{PTRA 4 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "4", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "4", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "4", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "4", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "4", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "4", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\subsubsection{PTRA 5 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear1", ptra_cutoff = "5", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsection{Detention hearing}
+
+\subsubsection{PTRA 4 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "4", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "4", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "4", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "4", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "4", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "4", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\subsubsection{PTRA 5 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "5", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "5", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "5", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "5", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "any", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+
+\section{Violent re-arrest (no FTA)}
+
+
+
+\subsection{Initial hearing}
+
+\subsubsection{PTRA 4 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "4", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "4", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "4", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "4", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "4", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "4", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\subsubsection{PTRA 5 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "5", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "5", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear1", ptra_cutoff = "5", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsection{Detention hearing}
+
+\subsubsection{PTRA 4 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "4", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "4", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "4", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "4", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 4 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "4", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "4", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+\subsubsection{PTRA 5 cutoff: all}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "5", race = "all", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "5", race = "all", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: black}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "5", race = "black", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "5", race = "black", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+\subsubsection{PTRA 5 cutoff: white}
+
+Include detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "include")
+toprint_fun(tofind)
+@
+
+Exclude detain $->$ fail
+<<echo = F>>=
+tofind = c(outcome = "vio", hearing = "hear2", ptra_cutoff = "5", race = "white", detainfail = "exclude")
+toprint_fun(tofind)
+@
+
+
+
+\end{document}

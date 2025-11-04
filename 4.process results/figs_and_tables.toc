@@ -1,0 +1,4 @@
+\contentsline {section}{\numberline {1}Violent re-arrest or FTA}{2}{section.1}%
+\contentsline {subsubsection}{\numberline {1.0.1}PTRA 5 cutoff: all}{2}{subsubsection.1.0.1}%
+\contentsline {subsubsection}{\numberline {1.0.2}PTRA 5 cutoff: black}{3}{subsubsection.1.0.2}%
+\contentsline {subsubsection}{\numberline {1.0.3}PTRA 5 cutoff: white}{4}{subsubsection.1.0.3}%

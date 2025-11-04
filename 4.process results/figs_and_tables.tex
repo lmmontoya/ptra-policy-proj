@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}\usepackage[]{graphicx}\usepackage[]{xcolor}
+% maxwidth is the original width if it is less than linewidth
+% otherwise use linewidth (to make sure the graphics do not exceed the margin)
+\makeatletter
+\def\maxwidth{ %
+  \ifdim\Gin@nat@width>\linewidth
+    \linewidth
+  \else
+    \Gin@nat@width
+  \fi
+}
+\makeatother
+
+\definecolor{fgcolor}{rgb}{0.345, 0.345, 0.345}
+\newcommand{\hlnum}[1]{\textcolor[rgb]{0.686,0.059,0.569}{#1}}%
+\newcommand{\hlsng}[1]{\textcolor[rgb]{0.192,0.494,0.8}{#1}}%
+\newcommand{\hlcom}[1]{\textcolor[rgb]{0.678,0.584,0.686}{\textit{#1}}}%
+\newcommand{\hlopt}[1]{\textcolor[rgb]{0,0,0}{#1}}%
+\newcommand{\hldef}[1]{\textcolor[rgb]{0.345,0.345,0.345}{#1}}%
+\newcommand{\hlkwa}[1]{\textcolor[rgb]{0.161,0.373,0.58}{\textbf{#1}}}%
+\newcommand{\hlkwb}[1]{\textcolor[rgb]{0.69,0.353,0.396}{#1}}%
+\newcommand{\hlkwc}[1]{\textcolor[rgb]{0.333,0.667,0.333}{#1}}%
+\newcommand{\hlkwd}[1]{\textcolor[rgb]{0.737,0.353,0.396}{\textbf{#1}}}%
+\let\hlipl\hlkwb
+
+\usepackage{framed}
+\makeatletter
+\newenvironment{kframe}{%
+ \def\at@end@of@kframe{}%
+ \ifinner\ifhmode%
+  \def\at@end@of@kframe{\end{minipage}}%
+  \begin{minipage}{\columnwidth}%
+ \fi\fi%
+ \def\FrameCommand##1{\hskip\@totalleftmargin \hskip-\fboxsep
+ \colorbox{shadecolor}{##1}\hskip-\fboxsep
+     % There is no \\@totalrightmargin, so:
+     \hskip-\linewidth \hskip-\@totalleftmargin \hskip\columnwidth}%
+ \MakeFramed {\advance\hsize-\width
+   \@totalleftmargin\z@ \linewidth\hsize
+   \@setminipage}}%
+ {\par\unskip\endMakeFramed%
+ \at@end@of@kframe}
+\makeatother
+
+\definecolor{shadecolor}{rgb}{.97, .97, .97}
+\definecolor{messagecolor}{rgb}{0, 0, 0}
+\definecolor{warningcolor}{rgb}{1, 0, 1}
+\definecolor{errorcolor}{rgb}{1, 0, 0}
+\newenvironment{knitrout}{}{} % an empty environment to be redefined in TeX
+
+\usepackage{alltt}
+%\usepackage[showframe]{geometry}
+\usepackage{caption}
+\usepackage{lscape,verbatim,mathrsfs}
+\usepackage{graphics,amsmath,pstricks}
+\usepackage{amssymb,enumerate}
+\usepackage{amsbsy,amsmath,amsthm,amsfonts, amssymb}
+\usepackage{graphicx, rotate, array}
+\usepackage{geometry,multirow}
+\usepackage{color,soul}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[authoryear,round]{natbib}
+%\renewcommand{\baselinestretch}{1.9}
+\usepackage{tcolorbox}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{rotating}
+
+\renewcommand{\familydefault}{cmss}
+\textwidth=6.65in \textheight=9.7in
+\parskip=.025in
+\parindent=0in
+\oddsidemargin=-0.1in \evensidemargin=-.1in \headheight=-.6in
+\footskip=0.5in \DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\begin{document}
+\part*{Compared to what analysis - figs and tables}
+
+%\tableofcontents
+
+%\pagebreak
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+
+
+{\ttfamily\noindent\itshape\color{messagecolor}{\#\# Loading required package: viridisLite}}\end{kframe}
+\end{knitrout}
+
+
+
+
+
+\section{All}
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{verbatim}
+      Regime           Outcome   Estimate    UpperCI           ME    LowerCI
+1       PTRA         "Failure" 0.03163232 0.03561177 0.0039794485 0.02765287
+2       PTRA         "Success" 0.77666997 0.78520063 0.0085306610 0.76813931
+3       PTRA Detain throughout 0.18456140 0.19178120 0.0072198007 0.17734160
+4 Status quo         "Failure" 0.01549976 0.01613158 0.0006318242 0.01486793
+5 Status quo         "Success" 0.45855721 0.46110580 0.0025485840 0.45600863
+6 Status quo Detain throughout 0.52594303 0.52849697 0.0025539390 0.52338909
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{verbatim}
+      Regime Estimate  UpperCI       ME  LowerCI
+1       PTRA 197.1605 206.2411 9.080627 188.0799
+2 Status quo 428.2232 430.0022 1.778963 426.4442
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+\section{Contrasts by population}
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{verbatim}
+  Population           Outcome    Estimate     UpperCI          ME      LowerCI
+1        All         "Failure"  0.01613256  0.02000696 0.003874400  0.012258165
+2        All         "Success"  0.31811275  0.32663240 0.008519651  0.309593100
+3        All Detain throughout -0.34138163 -0.33409639 0.007285234 -0.348666863
+4      Black         "Failure"  0.02098765  0.02766436 0.006676712  0.014310934
+5      Black         "Success"  0.36319942  0.37770491 0.014505487  0.348693932
+6      Black Detain throughout -0.39032528 -0.37812402 0.012201254 -0.402526529
+7      White         "Failure"  0.01019034  0.01358623 0.003395892  0.006794449
+8      White         "Success"  0.25005608  0.25772092 0.007664833  0.242391249
+9      White Detain throughout -0.27251958 -0.26546566 0.007053923 -0.279573507
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+
+
+
+
+
+
+
+
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{verbatim}
+  Population Estimate  UpperCI        ME  LowerCI
+1        All 231.0627 240.1253  9.062593 222.0001
+2      Black 243.4250 261.7316 18.306614 225.1184
+3      White 214.5749 220.0580  5.483051 209.0919
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+Tables
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{verbatim}
+  Population           Outcome Estimate under PTRA (%)
+1        All         "Failure"       3.16 [2.77, 3.56]
+2        All         "Success"    77.67 [76.81, 78.52]
+3        All Detain throughout    18.46 [17.73, 19.18]
+4      Black         "Failure"       3.83 [3.15, 4.51]
+5      Black         "Success"    74.44 [72.98, 75.89]
+6      Black Detain throughout     21.12 [19.9, 22.33]
+7      White         "Failure"       2.38 [2.02, 2.74]
+8      White         "Success"    78.89 [78.12, 79.66]
+9      White Detain throughout     17.5 [16.81, 18.19]
+  Estimate under Status Quo (%)          Difference (%)
+1             1.55 [1.49, 1.61]          1.61 [1.23, 2]
+2           45.86 [45.6, 46.11]    31.81 [30.96, 32.66]
+3          52.59 [52.34, 52.85] -34.14 [-34.87, -33.41]
+4             1.73 [1.64, 1.83]        2.1 [1.43, 2.77]
+5          38.12 [37.77, 38.47]    36.32 [34.87, 37.77]
+6            60.15 [59.8, 60.5] -39.03 [-40.25, -37.81]
+7             1.36 [1.28, 1.45]       1.02 [0.68, 1.36]
+8          53.89 [53.52, 54.25]    25.01 [24.24, 25.77]
+9          44.75 [44.39, 45.12] -27.25 [-27.96, -26.55]
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{verbatim}
+  Population                    PTRA               StatusQuo
+1        All 197.16 [188.08, 206.24]    428.22 [426.44, 430]
+2      Black 233.53 [215.19, 251.87] 476.95 [474.54, 479.36]
+3      White 163.08 [157.61, 168.55] 377.66 [375.08, 380.23]
+                  Difference
+1    -231.06 [-240.13, -222]
+2 -243.42 [-261.73, -225.12]
+3 -214.57 [-220.06, -209.09]
+\end{verbatim}
+\end{kframe}
+\end{knitrout}
+
+
+
+\end{document}
