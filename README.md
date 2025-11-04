@@ -1,0 +1,1 @@
+Code for "A pretrial release policy based on risk assessment would reduce unnecessary incarceration, increase racial fairness, and save money." Pre-print available here: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5343174
